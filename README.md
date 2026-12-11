@@ -1,72 +1,92 @@
 # 🛡️ BioSentinel
-
 **AI-Based Insider Threat Detection Using Multi-Modal Behavioral Biometrics**
 
 ![Status](https://img.shields.io/badge/status-In%20Development-orange)
-![Phase](https://img.shields.io/badge/phase-Development-blue)
-![Domain](https://img.shields.io/badge/domain-Cybersecurity-blue)
-![ML](https://img.shields.io/badge/AI-Machine%20Learning-purple)
-![License](https://img.shields.io/badge/license-TBD-lightgrey)
+![Frontend](https://img.shields.io/badge/frontend-HTML%2FCSS%2FJavaScript-orange)
+![Backend](https://img.shields.io/badge/backend-Python%20Flask-blue)
+![Database](https://img.shields.io/badge/database-SQLite-lightgrey)
 
-> 🚧 **Work in Progress:** BioSentinel is currently under development. Features, architecture and implementation details may change as development progresses.
+> 🚧 **Work in progress:** This is an initial project scaffold. The dashboard and API starter are provided. System-wide behavioural collection, a trained Random Forest model, validated risk thresholds and automatic security enforcement are not implemented yet.
 
----
+## Overview
+BioSentinel aims to support continuous authentication and insider-threat detection by analysing:
+- Keystroke dynamics
+- Mouse/touchpad behaviour
+- Application usage patterns
 
-## 📖 Overview
+Behavioural features are intended to be analysed by a machine-learning model. A risk score can then support a decision to continue a session or request re-authentication.
 
-Traditional authentication systems mainly depend on passwords and OTP verification. However, these methods cannot continuously verify whether the person using a computer is the legitimate user.
+## Project modules
+1. **Account & Security** – account access and authentication.
+2. **Behavioural Data Collection** – keyboard, mouse/touchpad and application activity metadata.
+3. **Feature Extraction & Data Preparation** – conversion of collected metadata into numerical features.
+4. **Detection, Monitoring & Response** – model-based analysis, risk scoring and security response.
 
-**BioSentinel** is a proposed AI-based security system that aims to detect suspicious user activities through continuous behavioural monitoring.
+## Repository structure
+```text
+BioSentinel/
+├── backend/
+│   ├── app.py
+│   ├── database.py
+│   ├── collectors/
+│   ├── services/
+│   └── ml/
+├── frontend/
+│   ├── index.html
+│   ├── css/style.css
+│   └── js/app.js
+├── data/
+├── models/
+├── docs/
+├── tests/
+├── requirements.txt
+├── .env.example
+├── .gitignore
+└── README.md
+```
 
-The system analyses multiple behavioural patterns, including keystroke dynamics, mouse/touchpad movements and application usage. Machine learning techniques are planned to identify unusual behaviour and calculate a risk score.
+## Run locally
+Requires Python 3.10+.
 
-## 🎯 Objectives
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+python backend/app.py
+```
+Then open `frontend/index.html` in a browser. The dashboard uses sample status values until real collectors and a trained model are integrated.
 
-- Develop a continuous user authentication system.
-- Monitor keyboard, mouse and application usage behaviour.
-- Extract meaningful behavioural features.
-- Apply machine learning for genuine-user and suspicious-behaviour detection.
-- Calculate risk scores based on behavioural analysis.
-- Trigger additional authentication when suspicious activity is detected.
+## API
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/health` | API health check |
+| GET | `/api/summary` | Event count summary |
+| POST | `/api/events` | Store behavioural metadata |
+| POST | `/api/analyse` | Model analysis when a trained model is available |
 
-## ⚙️ Key Modules
+## Risk score
+The planned formula is `Risk Score = 100 × (1 − genuine-user probability)`. This formula must use a meaningful probability from a validated model. A raw percentage of matching samples is not automatically a model probability.
 
-1. **Account & Security** – User login and authentication.
-2. **Behavioural Data Collection** – Collect keyboard, mouse and application usage data.
-3. **Feature Extraction & Data Preparation** – Convert collected activities into numerical features.
-4. **Detection, Monitoring & Response** – Analyse behaviour, calculate risk scores and initiate security responses.
+## Privacy and safety
+- Collect only necessary behavioural metadata with informed consent.
+- Do not collect passwords, typed text, message contents or other sensitive input.
+- Browser JavaScript cannot reliably monitor system-wide keyboard activity or other applications. Such functionality requires a separately designed, permission-based desktop agent.
+- Do not use this development scaffold as a production security system.
 
-## 🧠 Proposed Technologies
+## Development roadmap
+- [x] Initial repository structure
+- [x] HTML/CSS/JavaScript dashboard scaffold
+- [x] Flask API starter and SQLite event storage
+- [x] Feature schema and risk-score helper
+- [ ] Consent-based desktop data collector
+- [ ] Prepare labelled behavioural dataset
+- [ ] Train and evaluate Random Forest model
+- [ ] Calibrate probabilities and risk thresholds
+- [ ] Integrate authentication and response workflow
+- [ ] Security, privacy and usability testing
 
-- Machine Learning: Random Forest
-- Behavioural Biometrics: Keystroke and mouse dynamics
-- Data Analysis: Behavioural feature extraction
-- Database: SQLite
-- Authentication: Password and OTP verification
-
-## 🏗️ Development Phases
-
-- [x] Project concept and problem identification
-- [x] Initial system architecture
-- [x] Module identification and planning
-- [ ] Behavioural data collection
-- [ ] Feature extraction implementation
-- [ ] Machine learning model development
-- [ ] Risk score calculation
-- [ ] Authentication and response integration
-- [ ] System testing and evaluation
-
-## 🔮 Future Scope
-
-- Improve behavioural analysis using additional biometric features.
-- Enhance detection using advanced machine learning techniques.
-- Improve real-time monitoring and response.
-- Evaluate system performance using different user behaviour patterns.
-
-## 👥 Project Status
-
-BioSentinel is an ongoing academic project. Implementation and testing are in progress.
-
----
+## Team
+Add team members, guide and institution details here.
 
 **BioSentinel – Continuous Behavioural Security for a Safer Digital Environment.**

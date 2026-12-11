@@ -1,0 +1,1 @@
+__pycache__/\n*.py[cod]\n.venv/\nvenv/\n.env\n*.db\n*.sqlite*\nmodels/*.joblib\ndata/*.csv\n.DS_Store\n
