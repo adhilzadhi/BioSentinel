@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BioSentinel | Security Dashboard</title><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><span class="shield">⬡</span> BioSentinel</div>
+  <p class="nav-label">WORKSPACE</p>
+  <a class="nav active" href="#overview">▦ &nbsp; Overview</a>
+  <a class="nav" href="#monitoring">◉ &nbsp; Behaviour monitoring</a>
+  <a class="nav" href="#security">◇ &nbsp; Security status</a>
+  <div class="side-foot"><i></i> Development mode</div>
+</aside>
+<main class="main">
+  <header class="top"><div><p class="eyebrow">CONTINUOUS AUTHENTICATION</p><h1>Security dashboard</h1></div><div class="user"> <b>U</b> Demo User</div></header>
+  <div class="notice"><strong>Prototype interface</strong><span>Live system-wide monitoring and trained ML detection are not connected. Metrics are placeholders.</span></div>
+  <section id="overview">
+    <div class="section-head"><div><p class="eyebrow">OVERVIEW</p><h2>Behavioural activity</h2></div><span class="pill">● Demo data</span></div>
+    <div class="cards">
+      <article class="metric"><label>Session status</label><strong>Active</strong><small>Demo session</small></article>
+      <article class="metric"><label>Events collected</label><strong id="eventCount">—</strong><small>Stored by local API</small></article>
+      <article class="metric"><label>Risk score</label><strong>—</strong><small>Model not connected</small></article>
+    </div>
+  </section>
+  <section class="panel" id="monitoring">
+    <div class="section-head"><div><p class="eyebrow">DATA SOURCES</p><h2>Behaviour monitoring</h2></div></div>
+    <div class="sources">
+      <article><span>⌨</span><div><h3>Keystroke dynamics</h3><p>Typing timing metadata</p><em>Planned</em></div></article>
+      <article><span>⌖</span><div><h3>Mouse / touchpad</h3><p>Movement and interaction metadata</p><em>Planned</em></div></article>
+      <article><span>▤</span><div><h3>Application usage</h3><p>Active app and switching metadata</p><em>Planned</em></div></article>
+    </div>
+  </section>
+  <section class="panel" id="security">
+    <div class="section-head"><div><p class="eyebrow">MODEL INTEGRATION</p><h2>Risk analysis</h2></div></div>
+    <p class="muted">The Random Forest model will be connected after a labelled behavioural dataset is collected and evaluated.</p>
+    <button id="checkApi">Check backend connection</button><p id="apiMessage" class="api-message">Backend status not checked.</p>
+  </section>
+  <footer>BioSentinel · Academic project · Under development</footer>
+</main>
+<script src="js/app.js"></script>
+</body></html>
